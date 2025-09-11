@@ -5,5 +5,6 @@ import reactor.core.publisher.Mono;
 
 public interface ApprovedReportRepository {
     Mono<ApprovedReport> findByMetric(String metric);
+    Mono<ApprovedReport> updateMetric(ApprovedReport report);
 }
 

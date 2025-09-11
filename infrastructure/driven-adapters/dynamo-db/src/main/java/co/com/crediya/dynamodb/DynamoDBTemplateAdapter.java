@@ -26,4 +26,9 @@ public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<
     public Mono<ApprovedReport> findByMetric(String metric) {
         return super.getById(metric);
     }
+
+    @Override
+    public Mono<ApprovedReport> updateMetric(ApprovedReport report) {
+        return super.save(report);
+    }
 }
