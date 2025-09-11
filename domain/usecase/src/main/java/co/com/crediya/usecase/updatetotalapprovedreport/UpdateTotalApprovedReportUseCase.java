@@ -9,9 +9,9 @@ import reactor.core.publisher.Mono;
 
 @RequiredArgsConstructor
 public class UpdateTotalApprovedReportUseCase {
-    ApprovedReportRepository approvedReportRepository;
+    private final ApprovedReportRepository approvedReportRepository;
 
-    Mono<ApprovedReport> execute() {
+    public Mono<ApprovedReport> execute() {
         return approvedReportRepository.findByMetric(Metrics.APPROVED_METRIC)
                 .switchIfEmpty(HandlerExceptions.metricNotFound(Metrics.APPROVED_METRIC))
                 .flatMap(report -> {
@@ -19,5 +19,6 @@ public class UpdateTotalApprovedReportUseCase {
                     report.setValue(newValue);
                     return approvedReportRepository.updateMetric(report);
                 });
+                //TODO: ADD LOGS
     }
 }

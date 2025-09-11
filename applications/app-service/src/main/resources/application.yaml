@@ -6,7 +6,7 @@ spring:
   devtools:
     add-properties: false
   profiles:
-    active: local
+    active: "local"
   webflux:
     base-path: "/api/v1"
 management:
@@ -19,8 +19,16 @@ management:
       probes:
         enabled: true
 cors:
-  allowed-origins: ${CONF_ORIGINS}
+  allowed-origins: "${CONF_ORIGINS}"
 aws:
   dynamodb:
-    endpoint: http://localhost:8000
-  region: ${REGION}
+    endpoint: "http://localhost:8000"
+  region: "${REGION}"
+entrypoint:
+  sqs:
+    region: "${REGION}"
+    queueUrl: "${SQS_APPROVED_REPORT_URL}"
+    waitTimeSeconds: 20
+    maxNumberOfMessages: 10
+    visibilityTimeoutSeconds: 10
+    numberOfThreads: 1
