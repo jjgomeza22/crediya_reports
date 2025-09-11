@@ -3,7 +3,7 @@ package co.com.crediya.sqs.listener;
 import co.com.crediya.log.Log;
 import co.com.crediya.log.Status;
 import co.com.crediya.log.constants.Event;
-import co.com.crediya.sqs.listener.dto.ApprovedMessageDto;
+import co.com.crediya.model.reportmessage.ReportMessage;
 import co.com.crediya.usecase.updatetotalapprovedreport.UpdateTotalApprovedReportUseCase;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -23,8 +23,8 @@ public class SQSProcessor implements Function<Message, Mono<Void>> {
     public Mono<Void> apply(Message message) {
         String body = message.body();
         Log.logInfo(Event.SQS_APPLY_LISTENER, this.getClass().getCanonicalName(), body, Status.EXECUTED.name());
-        return Mono.fromCallable(() -> objectMapper.readValue(body, ApprovedMessageDto.class))
-                .flatMap(m -> updateTotalApprovedReportUseCase.execute())
+        return Mono.fromCallable(() -> objectMapper.readValue(body, ReportMessage.class))
+                .flatMap(updateTotalApprovedReportUseCase::execute)
                 .onErrorResume(e -> {
                     Log.logInfo(Event.SQS_APPLY_LISTENER, this.getClass().getCanonicalName(), e.getMessage(), Status.ERROR.name());
                     return Mono.empty();

@@ -8,15 +8,17 @@ import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbAttri
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbBean;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbPartitionKey;
 
+import java.math.BigDecimal;
+
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @DynamoDbBean
-public class ApprovedReportEntity {
+public class ReportEntity {
     private String metric;
-    private int value;
+    private BigDecimal value;
 
     @DynamoDbPartitionKey
     @DynamoDbAttribute("metrica")
@@ -25,7 +27,7 @@ public class ApprovedReportEntity {
     }
 
     @DynamoDbAttribute("valor")
-    public int getValue() {
+    public BigDecimal getValue() {
         return this.value;
     }
 }

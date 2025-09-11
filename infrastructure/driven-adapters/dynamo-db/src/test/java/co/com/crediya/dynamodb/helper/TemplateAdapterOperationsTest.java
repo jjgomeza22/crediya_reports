@@ -1,8 +1,8 @@
 package co.com.crediya.dynamodb.helper;
 
-import co.com.crediya.dynamodb.ApprovedReportAdapter;
-import co.com.crediya.dynamodb.entity.ApprovedReportEntity;
-import co.com.crediya.model.approvedreport.ApprovedReport;
+import co.com.crediya.dynamodb.ReportAdapter;
+import co.com.crediya.dynamodb.entity.ReportEntity;
+import co.com.crediya.model.report.Report;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -13,8 +13,9 @@ import software.amazon.awssdk.enhanced.dynamodb.DynamoDbAsyncTable;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedAsyncClient;
 import software.amazon.awssdk.enhanced.dynamodb.Key;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
-
 import software.amazon.awssdk.services.dynamodb.model.AttributeValue;
+
+import java.math.BigDecimal;
 import java.util.concurrent.CompletableFuture;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -29,31 +30,31 @@ class TemplateAdapterOperationsTest {
     private ObjectMapper mapper;
 
     @Mock
-    private DynamoDbAsyncTable<ApprovedReportEntity> customerTable;
+    private DynamoDbAsyncTable<ReportEntity> customerTable;
 
-    private ApprovedReportEntity modelEntity;
+    private ReportEntity modelEntity;
 
-    private ApprovedReport model;
+    private Report model;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
 
-        when(dynamoDbEnhancedAsyncClient.table("table_name", TableSchema.fromBean(ApprovedReportEntity.class)))
+        when(dynamoDbEnhancedAsyncClient.table("table_name", TableSchema.fromBean(ReportEntity.class)))
                 .thenReturn(customerTable);
 
-        modelEntity = new ApprovedReportEntity();
+        modelEntity = new ReportEntity();
         modelEntity.setMetric("id");
-        modelEntity.setValue(1);
+        modelEntity.setValue(BigDecimal.ONE);
 
-        model = new ApprovedReport();
+        model = new Report();
         model.setMetric("id");
-        model.setValue(1);
+        model.setValue(BigDecimal.ONE);
     }
 
     @Test
     void modelEntityPropertiesMustNotBeNull() {
-        ApprovedReportEntity modelEntityUnderTest = new ApprovedReportEntity("id", 1);
+        ReportEntity modelEntityUnderTest = new ReportEntity("id", BigDecimal.ONE);
 
         assertNotNull(modelEntityUnderTest.getMetric());
         assertNotNull(modelEntityUnderTest.getValue());
@@ -61,13 +62,14 @@ class TemplateAdapterOperationsTest {
 
     @Test
     void testSave() {
-        when(customerTable.putItem(modelEntity)).thenReturn(CompletableFuture.runAsync(()->{}));
-        when(mapper.map(modelEntity, ApprovedReportEntity.class)).thenReturn(modelEntity);
+        when(customerTable.putItem(modelEntity)).thenReturn(CompletableFuture.runAsync(() -> {
+        }));
+        when(mapper.map(modelEntity, ReportEntity.class)).thenReturn(modelEntity);
 
-        ApprovedReportAdapter approvedReportAdapter =
-                new ApprovedReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
+        ReportAdapter reportAdapter =
+                new ReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
 
-        StepVerifier.create(approvedReportAdapter.save(model))
+        StepVerifier.create(reportAdapter.save(model))
                 .expectNextCount(1)
                 .verifyComplete();
     }
@@ -81,26 +83,26 @@ class TemplateAdapterOperationsTest {
                 .thenReturn(CompletableFuture.completedFuture(modelEntity));
         when(mapper.map(modelEntity, Object.class)).thenReturn("value");
 
-        ApprovedReportAdapter approvedReportAdapter =
-                new ApprovedReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
+        ReportAdapter reportAdapter =
+                new ReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
 
-        StepVerifier.create(approvedReportAdapter.getById("id"))
+        StepVerifier.create(reportAdapter.getById("id"))
                 .expectNext()
                 .verifyComplete();
     }
 
     @Test
     void testDelete() {
-        when(mapper.map(modelEntity, ApprovedReportEntity.class)).thenReturn(modelEntity);
+        when(mapper.map(modelEntity, ReportEntity.class)).thenReturn(modelEntity);
         when(mapper.map(modelEntity, Object.class)).thenReturn("value");
 
         when(customerTable.deleteItem(modelEntity))
                 .thenReturn(CompletableFuture.completedFuture(modelEntity));
 
-        ApprovedReportAdapter approvedReportAdapter =
-                new ApprovedReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
+        ReportAdapter reportAdapter =
+                new ReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
 
-        StepVerifier.create(approvedReportAdapter.delete(model))
+        StepVerifier.create(reportAdapter.delete(model))
                 .expectNext()
                 .verifyComplete();
     }
