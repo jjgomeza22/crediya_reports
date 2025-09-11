@@ -13,7 +13,7 @@ public class RouterRest {
     public RouterFunction<ServerResponse> routerFunction(Handler handler) {
         return route()
                 .GET("/health-check", r -> handler.healthCheck())
-                .GET("/reports", r -> handler.generateReports())
+                .GET("/reports", handler::generateReports)
                 .build();
     }
 }

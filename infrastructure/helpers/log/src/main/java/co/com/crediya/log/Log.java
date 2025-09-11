@@ -11,11 +11,11 @@ public class Log {
         //Empty constructor
     }
 
-    public static void logInfo(String event, String source, String message) {
-        logger.info("APPLICATION= {} SOURCE= {} EVENT= {} MESSAGE= {}", APP_NAME, source, event, message);
+    public static void logInfo(String event, String source, String message, String state) {
+        logger.info("APPLICATION= {} SOURCE= {} EVENT= {} MESSAGE= {}  STATE= {}", APP_NAME, source, event, message, state);
     }
 
-    public static void logError(String event, String source, String message, Exception ex) {
-        logger.error("APPLICATION= {} SOURCE= {} EVENT= {} MESSAGE= {}", APP_NAME, source, event, message, ex);
+    public static void logError(String event, String source, String message, String state, Exception ex) {
+        logger.error("APPLICATION= {} SOURCE= {} EVENT= {} MESSAGE= {} STATE= {}", APP_NAME, source, event, message, state, ex);
     }
 }

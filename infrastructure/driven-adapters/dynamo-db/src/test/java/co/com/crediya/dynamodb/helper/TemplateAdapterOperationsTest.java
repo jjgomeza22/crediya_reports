@@ -1,6 +1,6 @@
 package co.com.crediya.dynamodb.helper;
 
-import co.com.crediya.dynamodb.ApprovedReportTemplateAdapter;
+import co.com.crediya.dynamodb.ApprovedReportAdapter;
 import co.com.crediya.dynamodb.entity.ApprovedReportEntity;
 import co.com.crediya.model.approvedreport.ApprovedReport;
 import org.junit.jupiter.api.BeforeEach;
@@ -64,10 +64,10 @@ class TemplateAdapterOperationsTest {
         when(customerTable.putItem(modelEntity)).thenReturn(CompletableFuture.runAsync(()->{}));
         when(mapper.map(modelEntity, ApprovedReportEntity.class)).thenReturn(modelEntity);
 
-        ApprovedReportTemplateAdapter approvedReportTemplateAdapter =
-                new ApprovedReportTemplateAdapter(dynamoDbEnhancedAsyncClient, mapper);
+        ApprovedReportAdapter approvedReportAdapter =
+                new ApprovedReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
 
-        StepVerifier.create(approvedReportTemplateAdapter.save(model))
+        StepVerifier.create(approvedReportAdapter.save(model))
                 .expectNextCount(1)
                 .verifyComplete();
     }
@@ -81,10 +81,10 @@ class TemplateAdapterOperationsTest {
                 .thenReturn(CompletableFuture.completedFuture(modelEntity));
         when(mapper.map(modelEntity, Object.class)).thenReturn("value");
 
-        ApprovedReportTemplateAdapter approvedReportTemplateAdapter =
-                new ApprovedReportTemplateAdapter(dynamoDbEnhancedAsyncClient, mapper);
+        ApprovedReportAdapter approvedReportAdapter =
+                new ApprovedReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
 
-        StepVerifier.create(approvedReportTemplateAdapter.getById("id"))
+        StepVerifier.create(approvedReportAdapter.getById("id"))
                 .expectNext()
                 .verifyComplete();
     }
@@ -97,10 +97,10 @@ class TemplateAdapterOperationsTest {
         when(customerTable.deleteItem(modelEntity))
                 .thenReturn(CompletableFuture.completedFuture(modelEntity));
 
-        ApprovedReportTemplateAdapter approvedReportTemplateAdapter =
-                new ApprovedReportTemplateAdapter(dynamoDbEnhancedAsyncClient, mapper);
+        ApprovedReportAdapter approvedReportAdapter =
+                new ApprovedReportAdapter(dynamoDbEnhancedAsyncClient, mapper);
 
-        StepVerifier.create(approvedReportTemplateAdapter.delete(model))
+        StepVerifier.create(approvedReportAdapter.delete(model))
                 .expectNext()
                 .verifyComplete();
     }
