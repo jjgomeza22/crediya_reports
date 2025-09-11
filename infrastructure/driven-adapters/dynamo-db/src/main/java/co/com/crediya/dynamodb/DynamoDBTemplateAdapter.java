@@ -9,15 +9,17 @@ import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Mono;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedAsyncClient;
 
-
 @Repository
 public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<
         ApprovedReport,
         String,
         ApprovedReportEntity
         > implements ApprovedReportRepository {
+
+    private static final String TABLE_NAME = "reporte_aprobados";
+
     public DynamoDBTemplateAdapter(DynamoDbEnhancedAsyncClient connectionFactory, ObjectMapper mapper) {
-        super(connectionFactory, mapper, d -> mapper.map(d, ApprovedReport.class), "reporte_aprobados");
+        super(connectionFactory, mapper, d -> mapper.map(d, ApprovedReport.class), TABLE_NAME);
     }
 
     @Override

@@ -11,8 +11,6 @@ import software.amazon.awssdk.metrics.MetricPublisher;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbAsyncClient;
 
-import java.net.URI;
-
 @Configuration
 public class DynamoDBConfig {
 
@@ -24,7 +22,7 @@ public class DynamoDBConfig {
         return DynamoDbAsyncClient.builder()
                 .credentialsProvider(ProfileCredentialsProvider.create("default"))
                 .region(Region.of(region))
-                .endpointOverride(URI.create(endpoint))
+                //.endpointOverride(URI.create(endpoint))
                 .overrideConfiguration(o -> o.addMetricPublisher(publisher))
                 .build();
     }

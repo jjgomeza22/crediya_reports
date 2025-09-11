@@ -5,13 +5,8 @@ spring:
     name: "crediyaReports"
   devtools:
     add-properties: false
-  h2:
-    console:
-      enabled: true
-      path: "/h2"
   profiles:
     active: local
-    include: null
   webflux:
     base-path: "/api/v1"
 management:
@@ -26,6 +21,6 @@ management:
 cors:
   allowed-origins: ${CONF_ORIGINS}
 aws:
-  region: ${REGION}
   dynamodb:
-    endpoint: "http://localhost:8000"
+    endpoint: http://localhost:8000
+  region: ${REGION}
