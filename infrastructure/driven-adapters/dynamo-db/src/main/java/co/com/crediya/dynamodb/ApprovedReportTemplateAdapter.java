@@ -10,7 +10,7 @@ import reactor.core.publisher.Mono;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedAsyncClient;
 
 @Repository
-public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<
+public class ApprovedReportTemplateAdapter extends TemplateAdapterOperations<
         ApprovedReport,
         String,
         ApprovedReportEntity
@@ -18,7 +18,7 @@ public class DynamoDBTemplateAdapter extends TemplateAdapterOperations<
 
     private static final String TABLE_NAME = "reporte_aprobados";
 
-    public DynamoDBTemplateAdapter(DynamoDbEnhancedAsyncClient connectionFactory, ObjectMapper mapper) {
+    public ApprovedReportTemplateAdapter(DynamoDbEnhancedAsyncClient connectionFactory, ObjectMapper mapper) {
         super(connectionFactory, mapper, d -> mapper.map(d, ApprovedReport.class), TABLE_NAME);
     }
 

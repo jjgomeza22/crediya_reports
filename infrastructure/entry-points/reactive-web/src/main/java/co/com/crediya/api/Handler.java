@@ -3,7 +3,6 @@ package co.com.crediya.api;
 import co.com.crediya.usecase.getreportapplicationsapproved.GetReportApplicationsApprovedUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
 import reactor.core.publisher.Mono;
 
@@ -12,13 +11,12 @@ import reactor.core.publisher.Mono;
 public class Handler {
     private final GetReportApplicationsApprovedUseCase getReportApplicationsApprovedUseCase;
 
-    public Mono<ServerResponse> healthCheck(ServerRequest serverRequest) {
+    public Mono<ServerResponse> healthCheck() {
         return ServerResponse.ok().bodyValue("OK");
     }
 
-    public Mono<ServerResponse> generateReports(ServerRequest request) {
-        var metric = "total_aprobados";
-        return getReportApplicationsApprovedUseCase.execute(metric)
+    public Mono<ServerResponse> generateReports() {
+        return getReportApplicationsApprovedUseCase.execute()
                 .flatMap(ServerResponse.ok()::bodyValue);
     }
 }

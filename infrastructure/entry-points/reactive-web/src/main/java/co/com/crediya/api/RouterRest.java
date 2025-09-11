@@ -12,8 +12,8 @@ public class RouterRest {
     @Bean
     public RouterFunction<ServerResponse> routerFunction(Handler handler) {
         return route()
-                .GET("/health-check", handler::healthCheck)
-                .GET("/reports", handler::generateReports)
+                .GET("/health-check", r -> handler.healthCheck())
+                .GET("/reports", r -> handler.generateReports())
                 .build();
     }
 }

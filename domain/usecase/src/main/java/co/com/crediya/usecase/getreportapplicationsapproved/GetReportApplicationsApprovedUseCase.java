@@ -2,6 +2,7 @@ package co.com.crediya.usecase.getreportapplicationsapproved;
 
 import co.com.crediya.model.approvedreport.ApprovedReport;
 import co.com.crediya.model.approvedreport.gateways.ApprovedReportRepository;
+import co.com.crediya.usecase.constants.Metrics;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
@@ -9,7 +10,7 @@ import reactor.core.publisher.Mono;
 public class GetReportApplicationsApprovedUseCase {
     private final ApprovedReportRepository approvedReportRepository;
 
-    public Mono<ApprovedReport> execute(String metric) {
-        return approvedReportRepository.findByMetric(metric);
+    public Mono<ApprovedReport> execute() {
+        return approvedReportRepository.findByMetric(Metrics.APPROVED_METRIC);
     }
 }
