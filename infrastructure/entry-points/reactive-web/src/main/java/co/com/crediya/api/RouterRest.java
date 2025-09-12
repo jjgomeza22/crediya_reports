@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springdoc.core.annotations.RouterOperation;
@@ -51,10 +52,21 @@ public class RouterRest {
                                             )
                                     ),
                                     @ApiResponse(
-                                            responseCode = "500",
-                                            description = "Internal Server Error: An error occurred while generating the report.",
+                                            responseCode = "404",
+                                            description = "Not Found: metrics not found.",
                                             content = @Content(
-                                                    mediaType = MediaType.TEXT_PLAIN_VALUE
+                                                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                                    examples = @ExampleObject(
+                                                            value = """
+                                                                        {
+                                                                            "type": "about:blank",
+                                                                            "title": "Metric not found",
+                                                                            "status": 404,
+                                                                            "detail": "Metric ['monto_totala'] not found",
+                                                                            "instance": "/reports"
+                                                                        }
+                                                                    """
+                                                    )
                                             )
                                     )
                             }
